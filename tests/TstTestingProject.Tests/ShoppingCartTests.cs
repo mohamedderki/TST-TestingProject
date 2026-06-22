@@ -19,4 +19,17 @@ public class ShoppingCartTests
         Assert.Equal(10m, item.UnitPrice);
         Assert.Equal(2, item.Quantity);
     }
+
+    [Fact]
+    public void GetTotal_WithMultipleItems_ReturnsTotalPrice()
+    {
+        var cart = new ShoppingCart();
+
+        cart.AddItem("Book", 10m, 2);
+        cart.AddItem("Pen", 2.5m, 4);
+
+        var result = cart.GetTotal();
+
+        Assert.Equal(30m, result);
+    }
 }
