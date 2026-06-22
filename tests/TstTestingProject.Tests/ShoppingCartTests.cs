@@ -32,4 +32,17 @@ public class ShoppingCartTests
 
         Assert.Equal(30m, result);
     }
+            [Fact]
+    public void RemoveItem_WithExistingItem_RemovesItemFromCart()
+    {
+        var cart = new ShoppingCart();
+
+        cart.AddItem("Book", 10m, 2);
+        cart.AddItem("Pen", 2.5m, 4);
+
+        cart.RemoveItem("Book");
+
+        Assert.Single(cart.Items);
+        Assert.Equal("Pen", cart.Items[0].Name);
+    }
 }

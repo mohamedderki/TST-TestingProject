@@ -11,6 +11,16 @@ public sealed class ShoppingCart
         _items.Add(new CartItem(name, unitPrice, quantity));
     }
 
+    public void RemoveItem(string name)
+    {
+        var item = _items.FirstOrDefault(item => item.Name == name);
+
+        if (item is not null)
+        {
+            _items.Remove(item);
+        }
+    }
+
     public decimal GetTotal()
     {
         return _items.Sum(item => item.LineTotal);
