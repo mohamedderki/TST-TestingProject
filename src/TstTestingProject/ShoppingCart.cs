@@ -13,6 +13,6 @@ public sealed class ShoppingCart
 
     public decimal GetTotal()
     {
-        return _items.Sum(item => item.UnitPrice * item.Quantity);
+        return _items.Sum(item => item.LineTotal);
     }
 }
