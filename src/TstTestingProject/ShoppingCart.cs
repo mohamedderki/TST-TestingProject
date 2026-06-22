@@ -8,10 +8,7 @@ public sealed class ShoppingCart
 
     public void AddItem(string name, decimal unitPrice, int quantity)
     {
-        if (quantity <= 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(quantity), "Quantity must be greater than zero.");
-        }
+        ValidateQuantity(quantity);
 
         _items.Add(new CartItem(name, unitPrice, quantity));
     }
@@ -29,6 +26,14 @@ public sealed class ShoppingCart
     public decimal GetTotal()
     {
         return _items.Sum(item => item.LineTotal);
+    }
+
+    private static void ValidateQuantity(int quantity)
+    {
+        if (quantity <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(quantity), "Quantity must be greater than zero.");
+        }
     }
 
     private CartItem? FindItemByName(string name)
