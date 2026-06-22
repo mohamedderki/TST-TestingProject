@@ -8,6 +8,11 @@ public sealed class ShoppingCart
 
     public void AddItem(string name, decimal unitPrice, int quantity)
     {
+        if (quantity <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(quantity), "Quantity must be greater than zero.");
+        }
+
         _items.Add(new CartItem(name, unitPrice, quantity));
     }
 
