@@ -13,7 +13,7 @@ public sealed class ShoppingCart
 
     public void RemoveItem(string name)
     {
-        var item = _items.FirstOrDefault(item => item.Name == name);
+        var item = FindItemByName(name);
 
         if (item is not null)
         {
@@ -24,5 +24,10 @@ public sealed class ShoppingCart
     public decimal GetTotal()
     {
         return _items.Sum(item => item.LineTotal);
+    }
+
+    private CartItem? FindItemByName(string name)
+    {
+        return _items.FirstOrDefault(item => item.Name == name);
     }
 }
