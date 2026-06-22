@@ -32,7 +32,7 @@ public class ShoppingCartTests
 
         Assert.Equal(30m, result);
     }
-            [Fact]
+    [Fact]
     public void RemoveItem_WithExistingItem_RemovesItemFromCart()
     {
         var cart = new ShoppingCart();
@@ -44,5 +44,14 @@ public class ShoppingCartTests
 
         Assert.Single(cart.Items);
         Assert.Equal("Pen", cart.Items[0].Name);
+    }
+
+    [Fact]
+    public void AddItem_WithZeroQuantity_ThrowsException()
+    {
+        var cart = new ShoppingCart();
+
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            cart.AddItem("Book", 10m, 0));
     }
 }
