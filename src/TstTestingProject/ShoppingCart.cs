@@ -10,4 +10,9 @@ public sealed class ShoppingCart
     {
         _items.Add(new CartItem(name, unitPrice, quantity));
     }
+
+    public decimal GetTotal()
+    {
+        return _items.Sum(item => item.UnitPrice * item.Quantity);
+    }
 }
