@@ -1,0 +1,10 @@
+@"
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.suo
+TestResults/
+coverage/
+"@ | Out-File -Encoding utf8 .gitignore
